@@ -8,6 +8,8 @@ Home Assistant reaches GitHub over its normal internet connection; this add-on r
 releases on the local network as a GitHub-releases-API-compatible endpoint. Point Valetudo's
 `self_hosted` update provider at it and the robot can check for, download, and apply updates.
 
+[![Open your Home Assistant instance and show the add-on store with this repository pre-filled.](https://my.home-assistant.io/badges/supervisor_store.svg)](https://my.home-assistant.io/redirect/supervisor_store/?repository_url=https%3A%2F%2Fgithub.com%2Fmonosoul%2Fha-valetudo-update-companion)
+
 ## Apps
 
 ### [Valetudo Update Companion](./valetudo-update-companion)
