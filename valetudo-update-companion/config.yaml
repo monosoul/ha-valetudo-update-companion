@@ -7,9 +7,6 @@ url: "https://github.com/monosoul/ha-valetudo-update-companion/tree/main/valetud
 arch:
   - aarch64
   - amd64
-  - armhf
-  - armv7
-  - i386
 init: false
 # The reachable port is configurable from the add-on's "Network" tab, which remaps the host
 # side of this mapping. The container always listens on 8080 internally.
