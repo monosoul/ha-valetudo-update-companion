@@ -1,0 +1,7 @@
+configuration:
+  github_repo:
+    name: GitHub repository
+    description: The owner/name of the GitHub repository whose releases will be mirrored, e.g. monosoul/Ecovacs-Valetudo.
+  include_prereleases:
+    name: Include prereleases
+    description: Also expose prereleases and drafts. Off by default, matching Valetudo's stable channel.

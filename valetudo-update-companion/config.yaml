@@ -1,0 +1,26 @@
+# https://developers.home-assistant.io/docs/apps/configuration#app-configuration
+name: Valetudo Update Companion
+version: "1.0.0"
+slug: valetudo-update-companion
+description: Mirrors a Valetudo fork's GitHub releases onto an isolated network so robots without internet access can self-update
+url: "https://github.com/monosoul/ha-valetudo-update-companion/tree/main/valetudo-update-companion"
+arch:
+  - aarch64
+  - amd64
+  - armhf
+  - armv7
+  - i386
+init: false
+# The reachable port is configurable from the add-on's "Network" tab, which remaps the host
+# side of this mapping. The container always listens on 8080 internally.
+ports:
+  8080/tcp: 8080
+ports_description:
+  8080/tcp: "HTTP endpoint the robot's updater points at, e.g. http://<host>:8080/releases. Change the host port here to use a different one."
+options:
+  github_repo: "monosoul/Ecovacs-Valetudo"
+  include_prereleases: false
+schema:
+  github_repo: "str"
+  include_prereleases: "bool?"
+image: "ghcr.io/monosoul/valetudo-update-companion"

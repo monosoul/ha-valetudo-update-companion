@@ -1,0 +1,26 @@
+#!/usr/bin/with-contenv bashio
+# ==============================================================================
+# Start the Valetudo Update Companion service
+# s6-overlay docs: https://github.com/just-containers/s6-overlay
+# ==============================================================================
+
+declare github_repo
+declare include_prereleases
+
+## Read the user config options.
+github_repo=$(bashio::config 'github_repo')
+include_prereleases=$(bashio::config 'include_prereleases')
+
+if bashio::var.is_empty "${github_repo}"; then
+    bashio::exit.nok "github_repo is not configured"
+fi
+
+bashio::log.info "Mirroring GitHub releases for '${github_repo}' (include_prereleases: ${include_prereleases})"
+
+export GITHUB_REPO="${github_repo}"
+export INCLUDE_PRERELEASES="${include_prereleases}"
+# The container always listens on 8080; the reachable host port is remapped via the Network tab.
+export PORT="8080"
+
+## Run the service
+exec python3 /usr/bin/companion.py
