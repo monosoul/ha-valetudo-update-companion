@@ -1,4 +1,4 @@
 # https://developers.home-assistant.io/docs/apps/repository#repository-configuration
-name: Example Home Assistant app repository
-url: 'https://github.com/home-assistant/apps-example'
-maintainer: Awesome Maintainer <awesome@example.com>
+name: Valetudo Update Companion
+url: 'https://github.com/monosoul/ha-valetudo-update-companion'
+maintainer: monosoul
